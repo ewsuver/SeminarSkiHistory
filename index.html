@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The History of XC Skiing</title>
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #050505;
+        color: white;
+        line-height: 1.6;
+    }
+
+    header {
+        height: 60vh;
+        background: url('https://www.jsonline.com/gcdn/authoring/authoring-images/2024/02/06/PMJS/72491848007-historic-mjt-16280.jpg?width=660&height=452&fit=crop&format=pjpg&auto=webp') center/cover no-repeat;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    header::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        letter-spacing: 2px;
+    }
+
+    main {
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    justify-items: center;
+}
+
+    .section {
+        width: 100%;
+        max-width: 500px;
+        background: #111111;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        padding: 12px;
+    }
+
+    .section img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        display: block;
+    }
+
+    .section img:hover {
+        transform: scale(1.01);
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.95);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .modal img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 15px;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 3rem;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    footer {
+        background: #000000;
+        color: #9ca3af;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+
+        main {
+            padding: 10px;
+        }
+
+        .section {
+            padding: 8px;
+        }
+    }
+    .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgb(255,255,255);
+    border: none;
+    color: black;
+    font-size: 3rem;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    padding-bottom: 4px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.nav-btn:hover {
+    background: rgba(200,200,200);
+}
+
+.left-btn {
+    left: 80px;
+}
+
+.right-btn {
+    right: 80px;
+}
+</style>
+</head>
+
+<body>
+
+    <header>
+        <div class="hero-content">
+            <h1>The History of XC Skiing</h1>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="section">
+            <img src="Transportation and Hunting.png"
+                alt="XC Skiing Image 1" onclick="openModal(this.src)">
+        </div>
+
+        <div class="section">
+            <img src="Ski Warfare.png"
+                alt="XC Skiing Image 2" onclick="openModal(this.src)">
+        </div>
+
+        <div class="section">
+            <img src="Spread.png"
+                alt="XC Skiing Image 3" onclick="openModal(this.src)">
+        </div>
+
+        <div class="section">
+            <img src="Ski Races.png"
+                alt="XC Skiing Image 4" onclick="openModal(this.src)">
+        </div>
+
+        <div class="section">
+            <img src="Skate Skiing.png"
+                alt="XC Skiing Image 5" onclick="openModal(this.src)">
+        </div>
+
+        <div class="section">
+            <img src="Olympics.png"
+                alt="XC Skiing Image 6" onclick="openModal(this.src)">
+        </div>
+
+
+    </main>
+
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <button class="nav-btn left-btn" onclick="prevImage(event)">❮</button>
+        <button class="nav-btn right-btn" onclick="nextImage(event)">❯</button>
+        <img id="modalImage" src="" alt="Expanded image">
+    </div>
+
+    <footer>
+        <p>Eli Suver 2026 The History of XC Skiing</p>
+    </footer>
+
+    <script>
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+
+    const images = document.querySelectorAll('.section img');
+
+    let currentIndex = 0;
+
+    function openModal(imageSrc) {
+        modal.style.display = 'flex';
+        modalImage.src = imageSrc;
+
+        images.forEach((img, index) => {
+            if (img.src === modalImage.src) {
+                currentIndex = index;
+            }
+        });
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    function nextImage(event) {
+        event.stopPropagation();
+
+        currentIndex++;
+
+        if (currentIndex >= images.length) {
+            currentIndex = 0;
+        }
+
+        modalImage.src = images[currentIndex].src;
+    }
+
+    function prevImage(event) {
+        event.stopPropagation();
+
+        currentIndex--;
+
+        if (currentIndex < 0) {
+            currentIndex = images.length - 1;
+        }
+
+        modalImage.src = images[currentIndex].src;
+    }
+</script>
+
+</body>
+
+</html>
